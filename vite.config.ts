@@ -26,6 +26,13 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+            const distIndex = path.join(distDir, 'index.html');
+            if (fs.existsSync(distIndex)) {
+              fs.copyFileSync(distIndex, path.join(distDir, '404.html'));
+            }
+          }
         },
       },
     ],
