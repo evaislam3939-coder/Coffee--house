@@ -1,0 +1,6 @@
+{
+  "name": "Coffee House",
+  "description": "Artisanal specialty coffee shop featuring handcrafted espresso drinks, cold brews, fresh pastries, customer testimonials, roastery gallery, and online pickup ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
