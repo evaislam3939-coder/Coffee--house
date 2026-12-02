@@ -38,25 +38,27 @@ export interface GalleryFrame {
   alt: string;
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 export const IMAGES = {
-  heroEspresso: '/src/assets/images/hero_espresso_cup_1796214829474.jpg',
-  aboutBarista: '/src/assets/images/about_barista_pour_1796214831203.jpg',
-  menuHotCappuccino: '/src/assets/images/menu_hot_cappuccino_1796214831066.jpg',
-  menuIcedColdBrew: '/src/assets/images/menu_iced_coldbrew_1796214831802.jpg',
-  menuArtisanPastry: '/src/assets/images/menu_artisan_pastry_1796214831321.jpg',
-  galleryCafeInterior: '/src/assets/images/gallery_cafe_interior_1796214832489.jpg',
-  menuPourOverCarafe: '/src/assets/images/menu_pourover_carafe_1796215530296.jpg',
-  menuIcedMapleLatte: '/src/assets/images/menu_iced_maple_latte_1796215529841.jpg',
-  menuHibiscusSpritz: '/src/assets/images/menu_hibiscus_spritz_1796215528984.jpg',
-  menuYuzuMatcha: '/src/assets/images/menu_yuzu_matcha_1796215530861.jpg',
-  menuBriocheFries: '/src/assets/images/menu_brioche_fries_1796215531245.jpg',
-  menuTiramisuDessert: '/src/assets/images/menu_tiramisu_dessert_1796215531263.jpg',
-  menuSpanishIcedLatte: '/src/assets/images/menu_spanish_iced_latte_1796215797425.jpg',
-  menuPeachMintTea: '/src/assets/images/menu_peach_mint_tea_1796215799208.jpg',
-  menuAfternoonTeaSet: '/src/assets/images/menu_afternoon_tea_set_1796215798866.jpg',
-  menuAvocadoSourdough: '/src/assets/images/menu_avocado_sourdough_1796215799605.jpg',
-  menuChickenPanini: '/src/assets/images/menu_chicken_panini_1796215799728.jpg',
-  menuBasqueCheesecake: '/src/assets/images/menu_basque_cheesecake_1796215800558.jpg',
+  heroEspresso: `${BASE}src/assets/images/hero_espresso_cup_1796214829474.jpg`,
+  aboutBarista: `${BASE}src/assets/images/about_barista_pour_1796214831203.jpg`,
+  menuHotCappuccino: `${BASE}src/assets/images/menu_hot_cappuccino_1796214831066.jpg`,
+  menuIcedColdBrew: `${BASE}src/assets/images/menu_iced_coldbrew_1796214831802.jpg`,
+  menuArtisanPastry: `${BASE}src/assets/images/menu_artisan_pastry_1796214831321.jpg`,
+  galleryCafeInterior: `${BASE}src/assets/images/gallery_cafe_interior_1796214832489.jpg`,
+  menuPourOverCarafe: `${BASE}src/assets/images/menu_pourover_carafe_1796215530296.jpg`,
+  menuIcedMapleLatte: `${BASE}src/assets/images/menu_iced_maple_latte_1796215529841.jpg`,
+  menuHibiscusSpritz: `${BASE}src/assets/images/menu_hibiscus_spritz_1796215528984.jpg`,
+  menuYuzuMatcha: `${BASE}src/assets/images/menu_yuzu_matcha_1796215530861.jpg`,
+  menuBriocheFries: `${BASE}src/assets/images/menu_brioche_fries_1796215531245.jpg`,
+  menuTiramisuDessert: `${BASE}src/assets/images/menu_tiramisu_dessert_1796215531263.jpg`,
+  menuSpanishIcedLatte: `${BASE}src/assets/images/menu_spanish_iced_latte_1796215797425.jpg`,
+  menuPeachMintTea: `${BASE}src/assets/images/menu_peach_mint_tea_1796215799208.jpg`,
+  menuAfternoonTeaSet: `${BASE}src/assets/images/menu_afternoon_tea_set_1796215798866.jpg`,
+  menuAvocadoSourdough: `${BASE}src/assets/images/menu_avocado_sourdough_1796215799605.jpg`,
+  menuChickenPanini: `${BASE}src/assets/images/menu_chicken_panini_1796215799728.jpg`,
+  menuBasqueCheesecake: `${BASE}src/assets/images/menu_basque_cheesecake_1796215800558.jpg`,
 } as const;
 
 export const SITE_LINKS = {

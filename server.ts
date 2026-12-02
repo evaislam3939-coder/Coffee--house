@@ -18,6 +18,7 @@ const ALLOWED_ROOT_FILES = [
   'metadata.json',
   '.env.example',
   'server.ts',
+  '.github/workflows/deploy.yml',
 ];
 
 const MAX_ZIP_SOURCE_BYTES = 80 * 1024 * 1024;
