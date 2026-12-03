@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
-export function Footer() {
+interface FooterProps {
+  onOpenAdmin?: () => void;
+}
+
+export function Footer({ onOpenAdmin }: FooterProps) {
   const [policyModal, setPolicyModal] = useState<'privacy' | 'refund' | null>(null);
 
   return (
@@ -24,6 +28,15 @@ export function Footer() {
           <a href="#contact" className="hover:text-[#E59A38] transition-colors whitespace-nowrap shrink-0">
             Contact
           </a>
+          {onOpenAdmin && (
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="hover:text-[#E59A38] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Admin Dashboard
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setPolicyModal('privacy')}

@@ -4,17 +4,17 @@ import { Menu, ShoppingBag, X } from 'lucide-react';
 interface NavbarProps {
   cartCount: number;
   onOpenOrderDrawer: () => void;
+  onOpenAdmin: () => void;
 }
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Menu', href: '#menu' },
-  { label: 'Testimonials', href: '#testimonials' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ cartCount, onOpenOrderDrawer }: NavbarProps) {
+export function Navbar({ cartCount, onOpenOrderDrawer, onOpenAdmin }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export function Navbar({ cartCount, onOpenOrderDrawer }: NavbarProps) {
           Coffee House
         </a>
 
-        {/* Zone 2: 5 concise single-line text navigation links */}
+        {/* Zone 2: 5 concise single-line navigation items */}
         <nav
           aria-label="Primary Navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#E5DFDA]"
@@ -56,6 +56,13 @@ export function Navbar({ cartCount, onOpenOrderDrawer }: NavbarProps) {
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="relative py-1 hover:text-[#E59A38] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-px after:bg-[#E59A38] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E59A38] rounded"
+          >
+            Admin
+          </button>
         </nav>
 
         {/* Zone 3: 1 primary action (+ mobile menu toggle on small screens) */}
@@ -97,6 +104,16 @@ export function Navbar({ cartCount, onOpenOrderDrawer }: NavbarProps) {
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAdmin();
+              }}
+              className="px-3 py-3 min-h-[44px] flex items-center text-left text-base font-medium text-[#E59A38] hover:bg-white/5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Admin Dashboard
+            </button>
           </nav>
         </div>
       )}

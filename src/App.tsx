@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { AdminDashboard } from './components/AdminDashboard';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { GallerySection } from './components/GallerySection';
@@ -11,6 +12,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import type { MenuItem } from './data/coffeeData';
 
 export default function App() {
+  const [viewMode, setViewMode] = useState<'storefront' | 'admin'>('storefront');
   const [cart, setCart] = useState<CartEntry[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -61,11 +63,35 @@ export default function App() {
     setCart([]);
   };
 
+  const handleOpenAdmin = () => {
+    setDrawerOpen(false);
+    setViewMode('admin');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (viewMode === 'admin') {
+    return (
+      <AdminDashboard
+        onExit={() => {
+          setViewMode('storefront');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onBrowseMenu={() => {
+          setViewMode('storefront');
+          window.setTimeout(() => {
+            document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+          }, 60);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F6] text-[#1C1412]">
       <Navbar
         cartCount={totalCount}
         onOpenOrderDrawer={() => setDrawerOpen(true)}
+        onOpenAdmin={handleOpenAdmin}
       />
 
       <main className="flex-1">
@@ -80,7 +106,7 @@ export default function App() {
         <ContactSection />
       </main>
 
-      <Footer />
+      <Footer onOpenAdmin={handleOpenAdmin} />
 
       <OrderDrawer
         isOpen={drawerOpen}
